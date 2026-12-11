@@ -39,8 +39,9 @@ Ultimo aggiornamento: 11 dicembre 2026
 | `documenti/mercato/analisi-salento.md` | Dove e a chi fare il questionario in Salento: territorio, gruppi, canali social, RSA, calendario, messaggi pronti |
 | `documenti/mercato/contatti.md` | Recapiti di RSA, associazioni, sindacati dei pensionati e media, con lo stato di ogni contatto |
 | `documenti/mercato/questionario.md` | Testo del questionario |
+| `documenti/mercato/google-moduli/` | Script per creare il questionario su Google Moduli (`crea-modulo.gs`) e istruzioni |
 | `documenti/pdf/` | PDF singoli: questionario e analisi con contatti |
-| `documenti/strumenti/` | `questionario.json` (domande) e `genera_pdf.py` (rigenera tutti i PDF) |
+| `documenti/strumenti/` | `questionario.json` (domande), `genera_pdf.py` (rigenera i PDF) e `genera_google_moduli.py` (rigenera lo script di Google Moduli) |
 | `sito/` | Sito web di presentazione (vedi `sito/README.md`) |
 | `dati/` | Dati in arrivo: team, hardware, test, foto e video, mercato, HackerSGen, business |
 | `codice/` | Codice in arrivo: firmware, server, app |
@@ -63,7 +64,7 @@ Chiederli all'utente se servono, e segnarli in `documenti/progetto/stato-e-roadm
 ## Come lavorare su questa repo
 
 - **Lingua:** l'utente scrive in italiano; rispondere in italiano, in modo semplice.
-- **Documenti:** dopo aver modificato un Markdown in `documenti/` o le domande in `questionario.json`, rigenerare i PDF con `python3 documenti/strumenti/genera_pdf.py` (servono `pip install markdown` e Node con Playwright).
+- **Documenti:** dopo aver modificato un Markdown in `documenti/` o le domande in `questionario.json`, rigenerare i PDF con `python3 documenti/strumenti/genera_pdf.py` (servono `pip install markdown` e Node con Playwright). Se cambiano le domande, rigenerare anche lo script di Google Moduli con `python3 documenti/strumenti/genera_google_moduli.py`.
 - **Dati nuovi:** metterli nella sottocartella giusta di `dati/` o `codice/`, poi aggiornare `stato-e-roadmap.md` e questo file.
 - **Sito:** tutti i percorsi sono relativi a `sito/`. Si apre con doppio clic su `sito/index.html`. I test sono in `sito/tests/` (da lanciare dentro `sito/`).
 - **Non inventare dati:** quello che non è nei file va chiesto all'utente o segnato come **[DA COMPLETARE]**.

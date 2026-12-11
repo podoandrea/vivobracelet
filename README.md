@@ -15,6 +15,7 @@ vivobracelet/
 │   ├── VIVO-Bracelet-Dossier.pdf   tutto in un PDF
 │   ├── progetto/              stato del progetto e roadmap
 │   ├── mercato/               analisi del Salento, contatti, questionario
+│   │   └── google-moduli/     script per creare il questionario su Google Moduli
 │   ├── pdf/                   PDF singoli (questionario, analisi)
 │   └── strumenti/             domande del questionario e script per rigenerare i PDF
 ├── dati/                      dati in arrivo
