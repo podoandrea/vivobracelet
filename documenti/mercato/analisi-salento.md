@@ -197,7 +197,7 @@ Consiglio: puntare a **10–15 strutture**, sia pubbliche sia private, distribui
 
 ## 9. Cosa manca per partire
 
-1. **Link del questionario online** (Google Moduli) e QR code
+1. ~~Link del questionario online e QR code~~ fatto: vedi `google-moduli/LINK.md`
 2. **Pagine social di VIVO**: esistono già? Se sì, i nomi e il numero di follower
 3. **Budget** per sponsorizzate e stampe
 4. **Elenco completo delle RSA** dell'ASL Lecce (da AReSS Puglia)

@@ -25,7 +25,7 @@ Ultimo aggiornamento: 11 dicembre 2026
 |---|---|
 | Prototipo hardware, firmware, server, app | Funzionanti e collegati tra loro |
 | Sito di presentazione | Completo (IT/EN, modello 3D interattivo) in `sito/` |
-| Questionario di mercato | Pronto: 24 domande, in PDF da stampare |
+| Questionario di mercato | Pronto: 24 domande, in PDF da stampare e **online su Google Moduli** (link e QR code in `documenti/mercato/google-moduli/LINK.md`) |
 | Analisi del Salento e contatti | Pronte, alcuni dati da verificare |
 | Prossimi passi previsti | SIM 4G, intelligenza artificiale contro i falsi allarmi, cassa impermeabile, test sul campo |
 | Opzioni da decidere con il questionario | **GPS** e **analisi del sonno** |
@@ -39,8 +39,8 @@ Ultimo aggiornamento: 11 dicembre 2026
 | `documenti/mercato/analisi-salento.md` | Dove e a chi fare il questionario in Salento: territorio, gruppi, canali social, RSA, calendario, messaggi pronti |
 | `documenti/mercato/contatti.md` | Recapiti di RSA, associazioni, sindacati dei pensionati e media, con lo stato di ogni contatto |
 | `documenti/mercato/questionario.md` | Testo del questionario |
-| `documenti/mercato/google-moduli/` | Script per creare il questionario su Google Moduli (`crea-modulo.gs`) e istruzioni |
-| `documenti/pdf/` | PDF singoli: questionario e analisi con contatti |
+| `documenti/mercato/google-moduli/` | Link del questionario online, QR code, script `crea-modulo.gs` e istruzioni |
+| `documenti/pdf/` | PDF singoli: questionario (con QR code), volantino A4 con QR code, analisi con contatti |
 | `documenti/strumenti/` | `questionario.json` (domande), `genera_pdf.py` (rigenera i PDF) e `genera_google_moduli.py` (rigenera lo script di Google Moduli) |
 | `sito/` | Sito web di presentazione (vedi `sito/README.md`) |
 | `dati/` | Dati in arrivo: team, hardware, test, foto e video, mercato, HackerSGen, business |
@@ -58,7 +58,7 @@ Chiederli all'utente se servono, e segnarli in `documenti/progetto/stato-e-roadm
 6. Soglie del battito anomalo (bpm minimo e massimo)
 7. Hosting e indirizzi di server e sito; gestione GDPR
 8. Date e priorità della roadmap; prezzo; clienti target; partner; certificazioni; budget per social e stampe
-9. Pagine social di VIVO (esistono già?) e link del questionario online
+9. Pagine social di VIVO (esistono già?)
 10. Elenco completo delle RSA dell'ASL Lecce; percentuale di over 65 in provincia
 
 ## Come lavorare su questa repo

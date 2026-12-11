@@ -8,14 +8,21 @@ Serve Node.js con Playwright e Chromium installati (require('playwright') deve f
 Produce:
     documenti/VIVO-Bracelet-Dossier.pdf        tutto insieme: stato, analisi, contatti, questionario
     documenti/pdf/Questionario-VIVO-Bracelet.pdf
+    documenti/pdf/Volantino-QR-Questionario-VIVO.pdf   volantino A4 con il QR code
     documenti/pdf/Analisi-Salento-VIVO.pdf
     documenti/pdf/Analisi-Salento-e-Questionario-VIVO.pdf   analisi, contatti e questionario
 """
-import html, json, pathlib, re, subprocess, tempfile, datetime
+import base64, html, json, pathlib, re, subprocess, tempfile, datetime
 import markdown
 
 DOC = pathlib.Path(__file__).resolve().parent.parent
 TOOLS = DOC / 'strumenti'
+QR = DOC / 'mercato' / 'google-moduli' / 'qr-questionario.png'
+LINK = 'https://docs.google.com/forms/d/e/1FAIpQLSc_bhV1TaE2sub0zut9C1tplW2d4hueCFavTtJujL0RWeJZcg/viewform'
+
+
+def qr_src():
+    return 'data:image/png;base64,' + base64.b64encode(QR.read_bytes()).decode() if QR.exists() else ''
 
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">'
 CSS = """
@@ -63,6 +70,16 @@ ul,ol{padding-left:20px}li{margin:2px 0}
 .pitch ul{margin:4px 0 0;padding-left:18px}
 .leg{font-size:9.5pt;color:#4b596e;margin:0 0 10px}
 .end{margin-top:14px;text-align:center;font-weight:600;color:#1d56c4}
+.qhead{display:flex;gap:16px;align-items:center}.qhead .txt{flex:1}
+.qhead .qr{flex:none;background:#fff;border-radius:8px;padding:6px;text-align:center;color:#0b1527;font-size:8pt;font-weight:600;width:112px}
+.qhead .qr img{width:100px;height:100px;display:block}
+.flyer{height:262mm;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;border:3px solid #1d56c4;border-radius:16px;padding:16mm 14mm}
+.flyer .lg{background:#d92f3a;color:#fff;font-weight:700;font-size:26pt;padding:4px 18px;border-radius:12px}
+.flyer h1{background:none;color:#1d56c4;font-size:30pt;padding:0;margin:8mm 0 4mm}
+.flyer p{font-size:14pt;max-width:150mm;margin:0 auto 3mm}
+.flyer img{width:95mm;height:95mm}
+.flyer .scan{font-size:18pt;font-weight:700;color:#0b1527}
+.flyer small{font-size:10pt;color:#4b596e;overflow-wrap:anywhere;max-width:170mm}
 """
 
 PITCH = ('<div class="pitch"><b>VIVO Bracelet</b>, in breve:<ul>'
@@ -111,14 +128,26 @@ def questionnaire_html():
             req = ' <span class="req">*</span>' if q.get('req') else ''
             hint = f'<div class="h">{e(q["h"])}</div>' if q.get('h') else ''
             parts.append(f'<div class="q"><div class="l">{n}. {e(q["l"])}{req}</div>{hint}{body}</div>')
-    head = ('<div class="qhead"><div class="top"><span class="lg">VIVO</span><span>Bracelet · progetto HackerSGen 2026</span></div>'
+    qr = qr_src()
+    qrbox = f'<div class="qr"><img src="{qr}" alt="QR code del questionario">Rispondi dal telefono</div>' if qr else ''
+    head = ('<div class="qhead"><div class="txt"><div class="top"><span class="lg">VIVO</span><span>Bracelet · progetto HackerSGen 2026</span></div>'
             '<h1>Ci aiuti a capire se VIVO serve davvero?</h1>'
             "<p>Stiamo sviluppando un braccialetto che riconosce da solo le cadute degli anziani e avvisa subito la famiglia sul telefono. "
             "Le tue risposte ci dicono cosa conta per te, cosa usi oggi e quanto saresti disposto a spendere.</p>"
-            f'<p><b>{total} domande</b>, circa 5 minuti · Risposte <b>anonime</b> · Le domande con <b>*</b> sono obbligatorie</p></div>'
+            f'<p><b>{total} domande</b>, circa 5 minuti · Risposte <b>anonime</b> · Le domande con <b>*</b> sono obbligatorie</p></div>{qrbox}</div>'
             '<p class="leg">○ = una sola risposta &nbsp;·&nbsp; □ = puoi segnare più risposte &nbsp;·&nbsp; per le scale da 1 a 5 cerchia un numero</p>')
     end = '<p class="end">Grazie! Il tuo aiuto ci serve a costruire un braccialetto che le famiglie vogliano davvero usare.</p>'
     return head + ''.join(parts) + end
+
+
+def flyer_html():
+    return ('<div class="flyer"><div><span class="lg">VIVO</span>'
+            '<h1>Ci aiuti con 5 minuti?</h1>'
+            '<p>Siamo un gruppo di ragazzi salentini e stiamo creando <b>VIVO</b>, un braccialetto che riconosce da solo '
+            'le cadute degli anziani e avvisa subito la famiglia sul telefono.</p>'
+            '<p>Rispondi al nostro questionario: è <b>anonimo</b> e ci aiuta a capire se VIVO serve davvero.</p></div>'
+            f'<div><img src="{qr_src()}" alt="QR code del questionario"><div class="scan">Inquadra il codice con la fotocamera del telefono</div></div>'
+            f'<small>Oppure apri: {html.escape(LINK)}<br>VIVO Bracelet · progetto presentato a HackerSGen 2026</small></div>')
 
 
 def page(title, body):
@@ -143,6 +172,7 @@ def main():
                f'<div class="part">{contatti}</div><div class="part">{quest}</div>')
     jobs = {
         DOC / 'VIVO-Bracelet-Dossier.pdf': page('VIVO Bracelet: dossier di progetto', dossier),
+        DOC / 'pdf' / 'Volantino-QR-Questionario-VIVO.pdf': page('Volantino questionario VIVO', flyer_html()),
         DOC / 'pdf' / 'Questionario-VIVO-Bracelet.pdf': page('Questionario VIVO Bracelet', quest),
         DOC / 'pdf' / 'Analisi-Salento-e-Questionario-VIVO.pdf': page('Analisi Salento e questionario VIVO',
             analisi + '<div class="part">' + contatti + '</div><div class="part">' + quest + '</div>'),
