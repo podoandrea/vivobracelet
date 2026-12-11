@@ -9,6 +9,7 @@ Produce:
     documenti/VIVO-Bracelet-Dossier.pdf        tutto insieme: stato, analisi, contatti, questionario
     documenti/pdf/Questionario-VIVO-Bracelet.pdf
     documenti/pdf/Analisi-Salento-VIVO.pdf
+    documenti/pdf/Analisi-Salento-e-Questionario-VIVO.pdf   analisi, contatti e questionario
 """
 import html, json, pathlib, re, subprocess, tempfile, datetime
 import markdown
@@ -143,6 +144,8 @@ def main():
     jobs = {
         DOC / 'VIVO-Bracelet-Dossier.pdf': page('VIVO Bracelet: dossier di progetto', dossier),
         DOC / 'pdf' / 'Questionario-VIVO-Bracelet.pdf': page('Questionario VIVO Bracelet', quest),
+        DOC / 'pdf' / 'Analisi-Salento-e-Questionario-VIVO.pdf': page('Analisi Salento e questionario VIVO',
+            analisi + '<div class="part">' + contatti + '</div><div class="part">' + quest + '</div>'),
         DOC / 'pdf' / 'Analisi-Salento-VIVO.pdf': page('Analisi Salento VIVO', analisi + '<div class="part">' + contatti + '</div>'),
     }
     with tempfile.TemporaryDirectory() as tmp:
