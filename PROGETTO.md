@@ -38,6 +38,7 @@ Un braccialetto che si indossa e basta: niente pulsanti da ricordare, niente abb
 - Rilevamento automatico delle cadute (accelerometro e giroscopio letti 100 volte al secondo)
 - Tasto SOS unico, senza menu né codici
 - Misura del battito al polso, inviata insieme a ogni allarme
+- **Avviso alla famiglia anche in caso di battito cardiaco anomalo**
 - Notifica push alla famiglia, anche a telefono bloccato, più un'email di riserva
 
 ---
@@ -133,7 +134,8 @@ Dati da aggiungere: dove è pubblicato il sito e a quale indirizzo **[DA COMPLET
 | # | Obiettivo | Cosa porta | Tempistica | Stato |
 |---|---|---|---|---|
 | 1 | **SIM 4G** | Funziona fuori casa, anche senza Wi-Fi | [DA COMPLETARE] | Da iniziare? |
-| 2 | **GPS** | La posizione arriva insieme all'allarme | [DA COMPLETARE] | Da iniziare? |
+| 2 | **GPS** | La posizione arriva insieme all'allarme | [DA COMPLETARE] | Opzione da valutare con il questionario |
+| 2b | **Analisi del sonno** | Ore dormite, risvegli notturni, sonno agitato | [DA COMPLETARE] | Opzione da valutare con il questionario |
 | 3 | **Intelligenza artificiale** | Meno falsi allarmi, imparando dai movimenti | [DA COMPLETARE] | Da iniziare? |
 | 4 | **Cassa impermeabile** | Si può tenere sotto la doccia, dove si cade di più | [DA COMPLETARE] | Da iniziare? |
 | 5 | **Test sul campo** | Prove con anziani, famiglie e RSA | [DA COMPLETARE] | Da iniziare? |
@@ -159,5 +161,6 @@ Punti da chiarire per la roadmap:
 | App della famiglia (PWA) | ✅ Online, collegata in tempo reale |
 | Sicurezza | ✅ 17/17 test superati |
 | Sito di presentazione | ✅ Completo (IT/EN, 3D) |
-| 4G, GPS, AI, impermeabilità | ⏳ Previsti |
+| 4G, AI, impermeabilità | ⏳ Previsti |
+| GPS, analisi del sonno | ❓ Opzioni, si decide con il questionario |
 | Test sul campo | ⏳ Previsto |
