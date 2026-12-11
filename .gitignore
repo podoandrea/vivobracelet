@@ -1,2 +1,6 @@
 *.mp4
 *.mov
+node_modules/
+dist/
+.backup/
+.env

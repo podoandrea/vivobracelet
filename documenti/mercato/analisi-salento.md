@@ -67,7 +67,7 @@ Prima di chiedere risposte, conviene avere una **pagina Facebook** e un profilo 
 
 Cosa pubblicare prima di lanciare il questionario (1–2 settimane):
 
-1. Chi siete e perché lo fate, con una foto del team e del prototipo (`img/prototipo.jpg`)
+1. Chi siete e perché lo fate, con una foto del team e del prototipo (`sito/img/prototipo.jpg`)
 2. Un video di 20–30 secondi: caduta simulata, conto alla rovescia, notifica sul telefono
 3. Un dato sul problema, per esempio "1 anziano su 3 cade almeno una volta all'anno" (OMS)
 4. Il lancio del questionario, con link e QR code
@@ -103,7 +103,7 @@ Gli anziani rispondono poco online: per loro serve il **questionario stampato** 
 
 | Realtà | Cosa fa | Nota |
 |---|---|---|
-| **AUSER Lecce** | Associazione per l'invecchiamento attivo, sede in viale della Libertà a Lecce | Volontari e iscritti anziani in tutta la provincia |
+| **AUSER Lecce** | Associazione per l'invecchiamento attivo, sede in via Verona 6 a Lecce | Volontari e iscritti anziani in tutta la provincia |
 | **Rete "Argento Vivo"**: Anteas Lecce, CISL FNP Lecce, SPI CGIL Lecce, AUSER Lecce, ANPS Lecce | Progetto sull'invecchiamento attivo | Una rete già pronta: una sola presentazione arriva a più associazioni |
 | **Sindacati dei pensionati** (SPI CGIL, FNP CISL, UILP) | Sedi in quasi tutti i comuni | Molti anziani passano per pratiche e pensioni |
 | **ANAP Confartigianato Lecce** | Associazione degli artigiani pensionati | Ha già organizzato un convegno sulla sicurezza degli anziani a Lecce |
@@ -138,6 +138,10 @@ Con le RSA non basta il questionario: serve un **breve colloquio con il direttor
 | RSA di San Pietro in Lama | San Pietro in Lama | 25 | Bando di gara 2024 (TED) |
 | San Raffaele (St. Raphael) | Campi Salentina | n.d. | Sito San Raffaele |
 | Casa per la Vita Artemide | Racale | n.d. | Micuro |
+
+**Nota utile:** le RSA di Lecce, Maglie e Copertino sono gestite dallo stesso ente, l'**ISPE** (Istituto per i Servizi alla Persona per l'Europa). Un solo contatto con la sua sede amministrativa può aprire le porte a più strutture insieme.
+
+Indirizzi, telefoni ed email sono nel file **`contatti.md`**.
 
 Questo **non è un elenco completo**. Per averlo:
 
@@ -212,7 +216,7 @@ Consiglio: puntare a **10–15 strutture**, sia pubbliche sia private, distribui
 - RSA di Lecce, Maglie, Copertino, San Pietro in Lama: [bando TED 036169-2024](https://ted.europa.eu/en/notice/036169-2024/pdf)
 - San Raffaele Campi Salentina: [sanraffaele.it](https://sanraffaele.it/en/facilities/st-raphael-campi-salentina/useful-information-3/)
 - Casa per la Vita Artemide, Racale: [Micuro](https://www.micuro.it/strutture/casa-per-la-vita-artemide)
-- AUSER Lecce: [oraridiapertura24](https://www.oraridiapertura24.it/filiale/Lecce-Auser%2520Associazione%2520per%2520l%2527Invecchiamento%2520Attivo-1098078Q.html.html)
+- AUSER Lecce: [SPI CGIL Puglia](https://spicgilpuglia.it/auser/) e [Firmania](https://firmania.it/lecce/associazione-auser-volontariato-di-lecce-e-provincia-3106003)
 - Rete Argento Vivo: [CISL, presentazione del progetto](https://www.cisl.it/wp-content/uploads/2024/01/presentazione_progetto_ARGENTO_VIVO.pdf)
 - ANAP Confartigianato Lecce: [anap.it](https://anap.it/notizia/anziani-piu-sicuri-insieme-a-lecce-il-convegno-sul-tema-della-sicurezza)
 - UNI3 Lecce: [Salentolive24](https://salentolive24.com/2020/10/13/uni-lecce-tutto-pronto-per-linaugurazione/amp=1?print=pdf)

@@ -1,6 +1,6 @@
 # VIVO Bracelet: stato del progetto
 
-> Documento di sintesi ricavato dal sito del progetto (`index.html`) e dal README.
+> Documento di sintesi ricavato dal sito del progetto (`sito/index.html`) e dal suo README (`sito/README.md`).
 > I punti segnati con **[DA COMPLETARE]** sono informazioni che il sito non riporta.
 
 | | |
@@ -117,13 +117,13 @@ Dati da aggiungere: le soglie usate per segnalare un **battito anomalo** (bpm mi
 
 Dati da aggiungere: aspetti GDPR (consenso, conservazione dei dati sanitari, dove si trova il server) **[DA COMPLETARE]**
 
-### 3.6 Sito di presentazione (questa repository)
+### 3.6 Sito di presentazione (cartella `sito/`)
 
 - Sito statico in italiano e inglese, con tema chiaro e scuro
 - Modello 3D interattivo del bracciale (Three.js), con 8 gruppi di componenti che si scompongono
 - Simulazione dell'app con caduta, conto alla rovescia e annullamento
 - Test automatici con Playwright
-- Si può aprire con doppio clic su `index.html` o pubblicare su qualsiasi hosting statico
+- Si può aprire con doppio clic su `sito/index.html` o pubblicare su qualsiasi hosting statico
 
 Dati da aggiungere: dove è pubblicato il sito e a quale indirizzo **[DA COMPLETARE]**
 
@@ -161,6 +161,7 @@ Punti da chiarire per la roadmap:
 | App della famiglia (PWA) | ✅ Online, collegata in tempo reale |
 | Sicurezza | ✅ 17/17 test superati |
 | Sito di presentazione | ✅ Completo (IT/EN, 3D) |
+| Questionario di mercato e analisi del Salento | ✅ Pronti (`documenti/mercato/`) |
 | 4G, AI, impermeabilità | ⏳ Previsti |
 | GPS, analisi del sonno | ❓ Opzioni, si decide con il questionario |
 | Test sul campo | ⏳ Previsto |
