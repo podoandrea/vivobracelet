@@ -94,5 +94,8 @@ function creaModulo() {
 
 out = DOC / 'mercato' / 'google-moduli' / 'crea-modulo.gs'
 out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text(GS.replace('__TOTALE__', str(total)).replace('__DATI__', json.dumps(sections, ensure_ascii=False, indent=1)))
+code = GS.replace('__TOTALE__', str(total)).replace('__DATI__', json.dumps(sections, ensure_ascii=True, separators=(',', ':')))
+# Solo caratteri ASCII: le lettere accentate diventano sequenze \\uXXXX, così il copia-incolla non può rovinarle
+code = ''.join(c if ord(c) < 128 else '\\u%04x' % ord(c) for c in code)
+out.write_text(code)
 print('creato', out)
