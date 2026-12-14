@@ -62,6 +62,7 @@ ul,ol{padding-left:20px}li{margin:2px 0}
 .l{font-weight:600}.req{color:#d92f3a}.h{color:#4b596e;font-size:9.5pt}
 .o{display:grid;grid-template-columns:1fr 1fr;gap:3px 16px;margin-top:6px}
 .o span{display:flex;gap:7px;align-items:flex-start}
+.o span.altro{grid-column:1/-1}.o span.altro u{flex:1;border-bottom:1px solid #9aa6b8;text-decoration:none;margin-left:2px}
 .box{flex:none;width:11px;height:11px;border:1.3px solid #0b1527;margin-top:3px}.rd{border-radius:50%}
 .sc{display:flex;gap:10px;align-items:center;margin-top:8px;font-size:9.5pt;color:#4b596e}
 .sc b{display:inline-flex;width:28px;height:24px;border:1.3px solid #0b1527;border-radius:5px;align-items:center;justify-content:center;color:#0b1527}
@@ -118,7 +119,9 @@ def questionnaire_html():
             n += 1
             if q['k'] in ('one', 'many'):
                 cls = 'rd' if q['k'] == 'one' else ''
-                body = '<div class="o">' + ''.join(f'<span><i class="box {cls}"></i>{e(o)}</span>' for o in q['o']) + '</div>'
+                opt = lambda o: (f'<span class="altro"><i class="box {cls}"></i>Altro:<u></u></span>' if o == 'Altro'
+                                 else f'<span><i class="box {cls}"></i>{e(o)}</span>')
+                body = '<div class="o">' + ''.join(opt(o) for o in q['o']) + '</div>'
             elif q['k'] == 'scale':
                 body = f'<div class="sc">{e(q["e"][0])} ' + ''.join(f'<b>{v}</b>' for v in range(1, 6)) + f' {e(q["e"][1])}</div>'
             elif q['k'] == 'text':
@@ -154,7 +157,38 @@ def page(title, body):
     return f'<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>{title}</title>{FONT}<style>{CSS}</style></head><body>{body}</body></html>'
 
 
+def questionnaire_md():
+    sections = json.loads((TOOLS / 'questionario.json').read_text())
+    md = ['# VIVO Bracelet: questionario di analisi di mercato', '',
+          '> Testo del questionario, generato da `documenti/strumenti/genera_pdf.py`. Per cambiare le domande modificare '
+          '`documenti/strumenti/questionario.json` e rigenerare.',
+          '> ○ = una sola risposta · □ = più risposte · * = obbligatoria · "Altro" lascia scrivere una risposta libera', '']
+    n = 0
+    for s in sections:
+        md += [f'## {s["t"]}', '']
+        if s.get('p'):
+            md += [s['p'], '']
+        if s.get('pitch'):
+            md += ['**VIVO Bracelet, in breve:** riconosce da solo una caduta; dà 10 secondi per annullare un falso allarme; '
+                   'avvisa la famiglia anche se il battito cardiaco è anomalo; manda l\'allarme sul telefono con battito e batteria; '
+                   'ha un solo tasto SOS.', '']
+        for q in s['q']:
+            n += 1
+            md.append(f'**{n}. {q["l"]}{" \\*" if q.get("req") else ""}**' + (f'  \n_{q["h"]}_' if q.get('h') else ''))
+            md.append('')
+            if q.get('o'):
+                mark = '○' if q['k'] == 'one' else '□'
+                md += [f'- {mark} ' + ('Altro: ______' if o == 'Altro' else o) for o in q['o']]
+            elif q['k'] == 'scale':
+                md.append(f'Scala da 1 ("{q["e"][0]}") a 5 ("{q["e"][1]}")')
+            else:
+                md.append('Risposta libera')
+            md.append('')
+    (DOC / 'mercato' / 'questionario.md').write_text('\n'.join(md))
+
+
 def main():
+    questionnaire_md()
     read = lambda p: (DOC / p).read_text()
     stato = md_to_html(read('progetto/stato-e-roadmap.md'))
     analisi = md_to_html(read('mercato/analisi-salento.md'))

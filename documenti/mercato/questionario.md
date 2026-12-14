@@ -1,7 +1,7 @@
 # VIVO Bracelet: questionario di analisi di mercato
 
-> Testo del questionario. Il file da modificare è `documenti/strumenti/questionario.json`; poi si rigenera il PDF con `documenti/strumenti/genera_pdf.py`.
-> ○ = una sola risposta · □ = più risposte · * = obbligatoria
+> Testo del questionario, generato da `documenti/strumenti/genera_pdf.py`. Per cambiare le domande modificare `documenti/strumenti/questionario.json` e rigenerare.
+> ○ = una sola risposta · □ = più risposte · * = obbligatoria · "Altro" lascia scrivere una risposta libera
 
 ## Chi sei
 
@@ -13,7 +13,7 @@ Due righe su di te, per capire a chi serve di più VIVO.
 - ○ Ho più di 65 anni
 - ○ Lavoro in una RSA o in assistenza domiciliare
 - ○ Sono medico, infermiere o farmacista
-- ○ Altro
+- ○ Altro: ______
 
 **2. Quanti anni hai? \***
 
@@ -32,10 +32,11 @@ Due righe su di te, per capire a chi serve di più VIVO.
 - ○ Sud e isole
 - ○ Fuori dall'Italia
 
-**4. C'è un anziano (65+) nella tua famiglia che passa del tempo da solo in casa? \***
+**4. C'è un anziano (65+), in famiglia o in una RSA, che passa del tempo da solo? \***
 
 - ○ Sì, vive da solo
 - ○ Sì, resta solo per molte ore al giorno
+- ○ Sì, è in una RSA e passa molto tempo da solo
 - ○ No
 - ○ Sono io l'anziano che vive da solo
 
@@ -45,7 +46,6 @@ Due righe su di te, per capire a chi serve di più VIVO.
 - ○ 75–84
 - ○ 85 o più
 - ○ Non applicabile
-
 
 ## Il problema
 
@@ -66,7 +66,7 @@ Cadute e preoccupazioni di tutti i giorni.
 
 **8. Quanto ti preoccupa che cada quando è solo? \***
 
-Scala da 1 (“Per niente”) a 5 (“Moltissimo”)
+Scala da 1 ("Per niente") a 5 ("Moltissimo")
 
 **9. Cosa usate oggi per stare tranquilli? \***  
 _Puoi scegliere più risposte._
@@ -77,13 +77,20 @@ _Puoi scegliere più risposte._
 - □ Smartwatch
 - □ Telecamere in casa
 - □ Badante o assistenza
-- □ Altro
+- □ Altro: ______
 
 **10. Se usate già qualcosa, cosa non vi convince?**  
-_Prezzo, comodità, affidabilità, altro…_
+_Puoi scegliere più risposte. Se scegli "Altro", scrivi tu cosa._
 
-Risposta libera
-
+- □ Costa troppo o richiede un abbonamento
+- □ Va premuto: non funziona se la persona sviene o non riesce
+- □ È scomodo o brutto da portare
+- □ È troppo complicato da usare
+- □ Dà falsi allarmi
+- □ La batteria dura poco
+- □ Funziona solo in casa
+- □ Non usiamo niente
+- □ Altro: ______
 
 ## La nostra idea
 
@@ -91,7 +98,7 @@ Risposta libera
 
 **11. Quanto ti sarebbe utile un braccialetto così? \***
 
-Scala da 1 (“Per niente”) a 5 (“Moltissimo”)
+Scala da 1 ("Per niente") a 5 ("Moltissimo")
 
 **12. Quali funzioni sono le più importanti per te? \***  
 _Scegline al massimo 3._
@@ -147,7 +154,6 @@ _Puoi scegliere più risposte._
 - □ Email
 - □ Avviso anche a un vicino o a un servizio di soccorso
 
-
 ## Prezzo e acquisto
 
 Nessun impegno: ci serve solo capire il prezzo giusto.
@@ -185,12 +191,11 @@ _Puoi scegliere più risposte._
 
 **22. Se esistesse oggi a un prezzo giusto, quanto è probabile che lo compreresti? \***
 
-Scala da 1 (“Per niente”) a 5 (“Sicuramente”)
-
+Scala da 1 ("Per niente") a 5 ("Sicuramente")
 
 ## Per finire
 
-**23. C'è qualcosa che vorresti dirci o che aggiungeresti al braccialetto?**
+**23. C'è qualcosa che vorresti dirci o che aggiungeresti al braccialetto? (facoltativo)**
 
 Risposta libera
 
@@ -198,4 +203,3 @@ Risposta libera
 _Lo usiamo solo per invitarti ai test. Lascia vuoto per restare anonimo._
 
 Risposta libera
-

@@ -46,10 +46,11 @@
     "id": "solo",
     "k": "one",
     "req": 1,
-    "l": "C'è un anziano (65+) nella tua famiglia che passa del tempo da solo in casa?",
+    "l": "C'è un anziano (65+), in famiglia o in una RSA, che passa del tempo da solo?",
     "o": [
      "Sì, vive da solo",
      "Sì, resta solo per molte ore al giorno",
+     "Sì, è in una RSA e passa molto tempo da solo",
      "No",
      "Sono io l'anziano che vive da solo"
     ]
@@ -121,9 +122,20 @@
    },
    {
     "id": "oggiNo",
-    "k": "text",
+    "k": "many",
     "l": "Se usate già qualcosa, cosa non vi convince?",
-    "h": "Prezzo, comodità, affidabilità, altro…"
+    "h": "Puoi scegliere più risposte. Se scegli \"Altro\", scrivi tu cosa.",
+    "o": [
+     "Costa troppo o richiede un abbonamento",
+     "Va premuto: non funziona se la persona sviene o non riesce",
+     "È scomodo o brutto da portare",
+     "È troppo complicato da usare",
+     "Dà falsi allarmi",
+     "La batteria dura poco",
+     "Funziona solo in casa",
+     "Non usiamo niente",
+     "Altro"
+    ]
    }
   ]
  },
@@ -298,7 +310,7 @@
    {
     "id": "idee",
     "k": "text",
-    "l": "C'è qualcosa che vorresti dirci o che aggiungeresti al braccialetto?"
+    "l": "C'è qualcosa che vorresti dirci o che aggiungeresti al braccialetto? (facoltativo)"
    },
    {
     "id": "contatto",
