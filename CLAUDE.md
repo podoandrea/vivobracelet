@@ -39,6 +39,7 @@ Ultimo aggiornamento: 11 dicembre 2026
 | `documenti/mercato/analisi-salento.md` | Dove e a chi fare il questionario in Salento: territorio, gruppi, canali social, RSA, calendario, messaggi pronti |
 | `documenti/mercato/contatti.md` | Recapiti di RSA, associazioni, sindacati dei pensionati e media, con lo stato di ogni contatto |
 | `documenti/mercato/questionario.md` | Testo del questionario |
+| `documenti/social/` | **Kit social** per Facebook, Instagram e TikTok (`kit-social.md`: nomi, bio, regole, primi post, idee video, risposte ai commenti) e grafiche pronte in `grafiche/` |
 | `documenti/mercato/post-social.md` | Post pronti per Facebook, gruppi dei paesi e WhatsApp, con il link del questionario |
 | `documenti/mercato/google-moduli/` | Link del questionario online, QR code, script `crea-modulo.gs` e istruzioni |
 | `documenti/pdf/` | PDF singoli: questionario (con QR code), volantino A4 con QR code, analisi con contatti |

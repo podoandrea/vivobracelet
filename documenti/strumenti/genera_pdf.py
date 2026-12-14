@@ -9,6 +9,7 @@ Produce:
     documenti/VIVO-Bracelet-Dossier.pdf        tutto insieme: stato, analisi, contatti, questionario
     documenti/pdf/Questionario-VIVO-Bracelet.pdf
     documenti/pdf/Volantino-QR-Questionario-VIVO.pdf   volantino A4 con il QR code
+    documenti/pdf/Kit-Social-VIVO.pdf   kit per Facebook, Instagram e TikTok
     documenti/pdf/Analisi-Salento-VIVO.pdf
     documenti/pdf/Analisi-Salento-e-Questionario-VIVO.pdf   analisi, contatti e questionario
 """
@@ -41,10 +42,13 @@ th,td{border:1px solid #cfd7e3;padding:5px 7px;vertical-align:top}
 td{overflow-wrap:break-word;hyphens:manual}
 hr{border:0;border-top:1px solid #cfd7e3;margin:16px 0}
 code{font-size:9pt;background:#f4f6f9;padding:1px 4px;border-radius:4px}
+pre{background:#f4f6f9;border:1px solid #cfd7e3;border-radius:8px;padding:10px 12px;white-space:pre-wrap;break-inside:avoid}
+pre code{background:none;padding:0;font:9.5pt/1.5 Geist,Arial,sans-serif}
 a{color:#1d56c4;overflow-wrap:anywhere}
 .tag{background:#fde8ea;color:#b0222d;font-weight:600;font-size:8.5pt;padding:1px 5px;border-radius:4px}
 ul,ol{padding-left:20px}li{margin:2px 0}
 .part{break-before:page}
+p img{max-width:100%;max-height:120mm;display:block;margin:6px auto;border:1px solid #cfd7e3;border-radius:6px}
 .cover{height:250mm;display:flex;flex-direction:column;justify-content:space-between;background:#1d56c4;color:#fff;border-radius:14px;padding:22mm 18mm}
 .cover .logo{display:inline-block;background:#fff;color:#d92f3a;font-weight:700;font-size:26pt;padding:4px 16px;border-radius:12px}
 .cover h1{background:none;padding:0;font-size:34pt;margin:18mm 0 6mm}
@@ -99,7 +103,7 @@ def md_to_html(text):
         if is_item and out and out[-1].strip() and not re.match(r'^(\s*[-*] |\d+\. )', out[-1]) and not out[-1].startswith('>'):
             out.append('')
         out.append(line)
-    body = markdown.markdown('\n'.join(out), extensions=['tables'])
+    body = markdown.markdown('\n'.join(out), extensions=['tables', 'fenced_code'])
     return re.sub(r'\[((?:budget )?DA (?:VERIFICARE|FARE|DEFINIRE|COMPLETARE)[^\]]*)\]', r'<span class="tag">\1</span>', body)
 
 
@@ -157,6 +161,17 @@ def page(title, body):
     return f'<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>{title}</title>{FONT}<style>{CSS}</style></head><body>{body}</body></html>'
 
 
+def inline_images(body, base):
+    # le immagini con percorso relativo diventano data URI, così finiscono dentro il PDF
+    def sub(m):
+        f = base / m.group(1)
+        if not f.exists():
+            return m.group(0)
+        mime = 'image/png' if f.suffix == '.png' else 'image/jpeg'
+        return f'src="data:{mime};base64,' + base64.b64encode(f.read_bytes()).decode() + '"'
+    return re.sub(r'src="(?!data:|https?:)([^"]+)"', sub, body)
+
+
 def questionnaire_md():
     sections = json.loads((TOOLS / 'questionario.json').read_text())
     md = ['# VIVO Bracelet: questionario di analisi di mercato', '',
@@ -206,6 +221,8 @@ def main():
                f'<div class="part">{contatti}</div><div class="part">{quest}</div>')
     jobs = {
         DOC / 'VIVO-Bracelet-Dossier.pdf': page('VIVO Bracelet: dossier di progetto', dossier),
+        DOC / 'pdf' / 'Kit-Social-VIVO.pdf': page('Kit social VIVO Bracelet',
+            inline_images(md_to_html(read('social/kit-social.md')), DOC / 'social')),
         DOC / 'pdf' / 'Volantino-QR-Questionario-VIVO.pdf': page('Volantino questionario VIVO', flyer_html()),
         DOC / 'pdf' / 'Questionario-VIVO-Bracelet.pdf': page('Questionario VIVO Bracelet', quest),
         DOC / 'pdf' / 'Analisi-Salento-e-Questionario-VIVO.pdf': page('Analisi Salento e questionario VIVO',

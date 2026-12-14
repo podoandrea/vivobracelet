@@ -16,7 +16,8 @@ vivobracelet/
 │   ├── progetto/              stato del progetto e roadmap
 │   ├── mercato/               analisi del Salento, contatti, questionario
 │   │   └── google-moduli/     script per creare il questionario su Google Moduli
-│   ├── pdf/                   PDF singoli (questionario, analisi)
+│   ├── social/                kit per Facebook, Instagram e TikTok, con le grafiche
+│   ├── pdf/                   PDF singoli (questionario, analisi, volantino, kit social)
 │   └── strumenti/             domande del questionario e script per rigenerare i PDF
 ├── dati/                      dati in arrivo
 │   ├── team/   hardware/   test/   foto-video/
